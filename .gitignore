@@ -1,0 +1,4 @@
+.pio/
+*.wav
+state.txt
+marks.txt
