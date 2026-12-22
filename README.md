@@ -6,7 +6,7 @@ M5Stack M5Paper Color（PaperColor）で動く、実験的な朗読プレーヤ�
 
 Museと相談しながら作りました。開発の経緯は [REPORT.md](REPORT.md) にまとめています。
 
-![M5Paper Colorで銀座アルプスの表紙を表示したところ](images/device.jpg)
+![M5Paper Colorで銀座アルプスの表紙を表示したところ](images/pic00.jpg)
 
 ## 特徴
 
