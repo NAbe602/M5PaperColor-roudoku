@@ -1,0 +1,130 @@
+M5PaperColor の rouduku 用 fileの作り方
+2026-12/23
+
+NAbe602
+M5PaperColor-roudoku
+https://github.com/NAbe602/M5PaperColor-roudoku
+を参照
+
+※Win11 のPCの場合を記す
+
+-----
+作るもの
+  roudoku/<id>.wav   朗読音声
+  roudoku/<id>.png   表紙画像
+  roudoku/<id>.txt   本文テキスト
+ (  roudoku/shelf_add.txt  棚への追加行 )
+
+※音声ファイルは
+xxx .wav  ... 形式: WAV、22050Hz、モノラル、16bit PCM で作る(または変換)すること
+
+※表紙画像は、400x600 pixel の縦長 xxx.png 形式
+M5PaperColorの電子ペーパーは6色表示なのでその点に注意
+
+※本文テキストは、UTF-8 日本語
+
+-----
+必要なソフト
+下記3つを入手してインストールする(2026-12/22自転での情報)
+
+VOICEVOX ... voicevox-windows-cpu-0.26.3.zip
+　https://voicevox.hiroshiba.jp/
+　© Hiroshiba Kazuyuki
+AUDACITY4 ...audacity-win-4.0.2-x86_64
+　https://www.audacityteam.org/audacity-4/
+　Copyright © 2026 | Muse Group & contributors.
+FFMPEG ... FFmpeg_5.0.0_for_Audacity_on_Windows_x86_64.exe
+　https://www.ffmpeg.org/
+　Copyright (c) 2000-2026 the FFmpeg developers
+　
+-----
+実際の手順
+
+1. 青空文庫から、テキスト(ルビ付き) のTextファイルで、本をもらってくる
+　例 
+　49554_ruby_33563.zip
+　(銀座の朝　岡本綺堂)
+　
+2. そのテキストファイルにおいて、いろいろと、難読漢字とか、
+　読みに注意が必要な単語等があると思うのでも、それにフリガナをつける 
+　
+　VOICEVOXでのフリガナ対応ができるように、
+　( VOICEVOX [設定]→[オプション]→[ルビ機能] で設定 )
+　
+　　車道と人道の境界《さかい》に垂れたる幾株の柳は
+　　　　　　　　　　　↓
+　　車道と人道の{境界|さかい}に垂れたる{幾株|いくかぶ}の柳は
+　
+　のように、{対象語|そのフリガナ} 形式にする
+　
+　または、VOICEVOX の [設定]→[読み方&アクセント辞書]に登録する
+　
+　そして、VOICEVOXは、一文があまり長いと、処理できなくなるので、
+　一文80文字(漢字かな交じり文で)位?で改行するとよい
+　
+　...と、そんなことをして、それを、xxx.txt   本文テキストファイル として保存する
+
+3. VOICEVOXで、↑そのフリガナ対応等をさせた 本文テキストファイルを読み込んでテスト
+　試しに、どんな音声にするか等を決めて、テキストを発声させてみたりする
+　(VOICEVOXは、22.05kHz音声出力はないので、設定で  24KHzに設定しておく)
+　漢字などの読み方が変なところがあると気がついたら、上記 2. に戻って
+　本文テキストファイル を修正したり、[読み方&アクセント辞書]に登録したりする
+　
+　なお、VOICEVOX は、[読み方&アクセント辞書]に登録しても、すぐには反映されないらしい
+　修正したテキストファイルを読み込み直す事が出来ない?(よくわからん)
+　一旦プロジェクトを破棄して、修正したテキストファイルを読み込んだしないとダメ?かも?
+　
+　...と云うようなことをして、xxx.txt   本文テキストファイルをいい感じにして保存する
+　
+4. VOICEVOXで、 本文テキストファイル→音声ファイルにする
+　本文テキストがいいかんじになったら
+　[ファイル]→[音声を繋げて書き出し] で、xxx.wav ファイルにする
+　(VOICEVOXは、22.05kHz音声出力はないので、設定で 24KHzに設定しておく)
+ 　
+5. Audacity で、上記 3. で出来た xxx.wav を 24KHz→22.05KHzに変換する
+　Audacity を起動して xxx.wav をドロップすると、なんだかそれらしい波形が出てくるので
+　試しに再生したりして、確かめてみたりして
+　[ファイル]→[オーディオを書き出す] で、20.05KHzに変換する
+　
+　フォーマット　WAV(Microsoft]
+　チャンネル　　モノラル
+　サンプルレート　22050Hz
+　エンコーディング　Signed 16-bit PCM
+　
+　で、書き出す
+　...と、xxx.wav   朗読音声　ができる
+　
+6. 表紙画像をつくる
+　表紙画像は、400x600 pixel の縦長 png 形式
+　M5PaperColorの電子ペーパーは6色表示なのでその点に注意
+　適当につくるなり、AIで生成してもらうとか...
+　...で、 xxx.png とかそんなのを作る 
+　
+7. M5PaperColor-roudoku 用SDにファイルをコピー
+　SDカードの /roudoku ディレクトリに、
+　　xxx.wav   朗読音声
+　　xxx.png   表紙画像
+　　xxx.txt   本文テキスト
+　の3つをコピーする
+　ファイル名は、3つとも同じで、拡張子だけ違う、という形にする
+　
+　そして、 roudoku/shelf.txt  に、そのファイル名(拡張子無し)とタイトルを追記する
+　
+　---[例] roudoku/shelf.txt の中身---
+　　gon	ごんぎつね
+　　kitakaze	北風と太陽
+　　budo	キツネとブドウ
+　　inu	肉をくわえた犬
+　　jugemu	寿限無（サワリ）
+　　ginza	銀座アルプス
+　　hanshichi	半七捕物帳 向島の寮
+　　OfumiNoTamashii	半七捕物帳 お文の魂
+　　MeguroNoTera	目黒の寺
+　　GinzaNoAsa	銀座の朝
+　　xxx　新しい本
+　　
+...みたいにする
+
+-----
+これで、OK...のはず...
+
