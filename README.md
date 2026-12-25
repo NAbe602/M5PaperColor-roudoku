@@ -101,6 +101,17 @@ python tools/add_work.py --sd E:/roudoku --id momotaro \
 変換ツールを使わず、Windows PCで手作業で朗読ファイルを作る手順は、
 [HowTo_20261223.txt](HowTo_20261223.txt) にまとめてあります。
 
+青空文庫のルビ形式（`倚《よ》りかかる`）を、AivisSpeech / VOICEVOX の
+`{倚|よ}りかかる` 形式に変換するツールも用意しています。
+
+```
+python tools/aozora_ruby.py input.txt --wrap 79 -o out.txt
+```
+
+注記 `［＃...］` と外字は半角 `[ ]` の注釈に変換され、音声化されません。
+`--wrap 79` は1行を79文字程度で改行します（VOICEVOXは全角79文字まで
+入力でき、80文字目でエラーになるため）。
+
 ## サンプル朗読について
 
 Releasesのサンプルは、ごんぎつね（新美南吉）、銀座アルプス（寺田寅彦）、
